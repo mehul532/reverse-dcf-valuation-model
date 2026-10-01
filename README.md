@@ -8,6 +8,12 @@ This is not financial advice. The model does not predict stock prices, and it
 should not be treated as an investment recommendation. Outputs depend heavily on
 the selected assumptions.
 
+![Reverse DCF dashboard with valuation, required revenue growth, sensitivity table, and scenario comparison](assets/dashboard.png)
+
+Dashboard using the bundled sample AAPL inputs: 8% revenue CAGR, 27% FCF margin,
+8% WACC, 2.5% terminal growth, and a five-year forecast. These sample inputs are
+for demonstration and are not current market data.
+
 ## Motivation
 
 A normal discounted cash flow model asks:
