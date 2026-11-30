@@ -1,5 +1,7 @@
 # Reverse DCF Valuation Model
 
+[![tests](https://github.com/mehul532/reverse-dcf-valuation-model/actions/workflows/tests.yml/badge.svg)](https://github.com/mehul532/reverse-dcf-valuation-model/actions/workflows/tests.yml)
+
 Reverse DCF Valuation Model is an educational Python project for equity
 research-style valuation analysis. It estimates what operating and valuation
 assumptions are implied by a current market value.
@@ -13,6 +15,16 @@ the selected assumptions.
 Dashboard using the bundled sample AAPL inputs: 8% revenue CAGR, 27% FCF margin,
 8% WACC, 2.5% terminal growth, and a five-year forecast. These sample inputs are
 for demonstration and are not current market data.
+
+## Example result
+
+With those sample inputs, the base-case DCF gives $166.76 per share against an
+observed $190.00. Holding margin, WACC, and terminal growth at their base
+values, matching the $2.85T market enterprise value requires 11.2% annual
+revenue growth over five years, versus the 6.0% historical growth assumed in
+the case study. The full write-up, including the other solved assumptions and the
+sensitivity table, is in
+[`reports/aapl_reverse_dcf_report.md`](reports/aapl_reverse_dcf_report.md).
 
 ## Motivation
 
