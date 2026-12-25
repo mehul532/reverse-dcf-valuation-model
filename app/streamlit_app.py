@@ -3,13 +3,20 @@
 from __future__ import annotations
 
 import math
+import sys
 from dataclasses import replace
+from pathlib import Path
 from typing import Any
 
 try:
     import streamlit as st
 except ImportError:  # pragma: no cover - lets tests import without app extras
     st = None
+
+ROOT = Path(__file__).resolve().parents[1]
+SRC = ROOT / "src"
+if str(SRC) not in sys.path:
+    sys.path.insert(0, str(SRC))
 
 from reversedcf.data import (
     CompanyValuationInputs,
