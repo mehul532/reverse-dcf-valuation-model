@@ -50,10 +50,10 @@ The observed share price used in the analysis is $190.00.
 
 | Metric | Value |
 | --- | ---: |
-| Historical revenue growth | 6.0% |
+| Assumed historical revenue growth | 6.0% |
 | Market-implied revenue growth | 11.2% |
 | Growth spread | 5.2% |
-| Historical FCF margin | 27.0% |
+| Assumed historical FCF margin | 27.0% |
 | Market-implied FCF margin | 30.8% |
 | Margin spread | 3.8% |
 

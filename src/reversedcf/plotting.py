@@ -141,7 +141,7 @@ def plot_implied_vs_historical(
     width = 0.36
     fig, ax = plt.subplots(figsize=(8, 4.5))
     ax.bar(x - width / 2, implied_values, width, label="Implied", color="#8b6fc7")
-    ax.bar(x + width / 2, historical_values, width, label="Historical", color="#4f80c0")
+    ax.bar(x + width / 2, historical_values, width, label="Assumed historical", color="#4f80c0")
     ax.set_title("Implied vs Historical Assumptions")
     ax.set_xticks(x, labels)
     ax.yaxis.set_major_formatter(lambda value, _: format_percent(value))

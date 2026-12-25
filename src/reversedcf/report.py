@@ -119,10 +119,10 @@ def generate_markdown_report(
             [
                 "| Metric | Value |",
                 "| --- | ---: |",
-                f"| Historical revenue growth | {format_percent(historical_comparison.get('historical_growth', 0.0))} |",
+                f"| Assumed historical revenue growth | {format_percent(historical_comparison.get('historical_growth', 0.0))} |",
                 f"| Market-implied revenue growth | {format_percent(historical_comparison.get('implied_growth', 0.0))} |",
                 f"| Growth spread | {format_percent(historical_comparison.get('growth_spread', 0.0))} |",
-                f"| Historical FCF margin | {format_percent(historical_comparison.get('historical_margin', 0.0))} |",
+                f"| Assumed historical FCF margin | {format_percent(historical_comparison.get('historical_margin', 0.0))} |",
                 f"| Market-implied FCF margin | {format_percent(historical_comparison.get('implied_margin', 0.0))} |",
                 f"| Margin spread | {format_percent(historical_comparison.get('margin_spread', 0.0))} |",
             ]

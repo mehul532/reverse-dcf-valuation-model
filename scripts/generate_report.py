@@ -85,16 +85,14 @@ def build_report(
     implied_growth = reverse_results.get("Required revenue CAGR")
     implied_margin = reverse_results.get("Required FCF margin")
     historical_comparison = None
-    if isinstance(implied_growth, float) and isinstance(implied_margin, float):
+    has_history = historical_growth is not None and historical_margin is not None
+    is_solved = isinstance(implied_growth, float) and isinstance(implied_margin, float)
+    if has_history and is_solved:
         historical_comparison = compare_implied_to_history(
             implied_growth=implied_growth,
-            historical_growth=historical_growth
-            if historical_growth is not None
-            else max(revenue_cagr - 0.02, -0.95),
+            historical_growth=historical_growth,
             implied_margin=implied_margin,
-            historical_margin=historical_margin
-            if historical_margin is not None
-            else manual.fcf_margin,
+            historical_margin=historical_margin,
         )
         plot_implied_vs_historical(
             implied={
