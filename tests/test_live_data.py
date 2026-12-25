@@ -66,3 +66,8 @@ def test_market_implied_case_returns_the_market_price(load):
     assert company.fcf_margin == pytest.approx(0.20)
     assert company.net_debt == pytest.approx(-30e9)
     assert run_dcf(scenario.inputs).implied_share_price == pytest.approx(400.0)
+
+
+def test_statements_in_another_currency_are_refused(load):
+    with pytest.raises(ValueError, match="TWD"):
+        load(financialCurrency="TWD")

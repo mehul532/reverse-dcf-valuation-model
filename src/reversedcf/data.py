@@ -136,6 +136,12 @@ def load_company_valuation_inputs_from_yfinance(ticker: str) -> CompanyValuation
     resolved_ticker = ticker.strip().upper().replace(".", "-")
     stock = yf.Ticker(resolved_ticker)
     info = _safe_get_info(stock)
+    trading, reporting = info.get("currency"), info.get("financialCurrency")
+    if trading and reporting and trading != reporting:
+        raise ValueError(
+            f"{resolved_ticker} trades in {trading} but reports in {reporting}; "
+            "convert the statement figures and enter them manually"
+        )
     fast_info = _safe_get_fast_info(stock)
     financials = _safe_statement(stock, "financials")
     cash_flow = _safe_statement(stock, "cashflow")
