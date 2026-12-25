@@ -2,7 +2,7 @@ import pytest
 
 from reversedcf.dcf import DCFInputs
 from reversedcf.financials import historical_revenue_cagr
-from reversedcf.scenarios import default_scenarios, run_scenario
+from reversedcf.scenarios import default_scenarios, run_scenario, run_scenarios
 
 
 def test_scenario_upside_downside_math():
@@ -42,3 +42,15 @@ def test_default_scenarios_allow_a_wacc_close_to_terminal_growth():
 
     assert bull.name == "Bull"
     assert bull.inputs.terminal_growth < bull.inputs.wacc < inputs.wacc
+
+
+def test_default_scenarios_are_ordered_and_include_the_market_price():
+    inputs = DCFInputs(391e9, 0.08, 0.27, 5, 0.08, 0.025, -50e9, 15.263e9)
+
+    results = run_scenarios(default_scenarios(inputs, target_enterprise_value=2.85e12))
+
+    price = {result.name: result.implied_share_price for result in results}
+    growth = {result.name: result.revenue_cagr for result in results}
+    assert growth["Bear"] < growth["Base"] < growth["Bull"]
+    assert price["Bear"] < price["Base"] < price["Bull"]
+    assert price["Market Implied"] == pytest.approx((2.85e12 + 50e9) / 15.263e9)

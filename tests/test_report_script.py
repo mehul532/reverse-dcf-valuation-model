@@ -37,3 +37,7 @@ def test_report_labels_typed_in_history_as_assumed(build):
 
 def test_report_allows_a_wacc_close_to_terminal_growth(build):
     assert "| Bull |" in build(wacc=0.04, terminal_growth=0.025)
+
+
+def test_report_states_the_base_case_price(build):
+    assert "implied share price of $166.76" in build()
