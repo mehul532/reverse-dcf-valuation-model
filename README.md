@@ -65,8 +65,9 @@ Equity Value = Enterprise Value - Net Debt
 Implied Share Price = Equity Value / Shares Outstanding
 ```
 
-Net debt is debt minus cash. Negative net debt represents net cash, which
-increases equity value in the bridge from enterprise value to equity value.
+Net debt is debt minus cash and short-term investments. Negative net debt
+represents net cash, which increases equity value in the bridge from enterprise
+value to equity value.
 
 Reverse DCF solvers use numerical root finding to identify the assumption that
 makes modeled enterprise value approximately equal the selected market enterprise
@@ -123,6 +124,8 @@ Users can enter or adjust revenue, market enterprise value, net debt, shares
 outstanding, current share price, WACC, terminal growth, and FCF margin. The app
 can solve for market-implied revenue CAGR, FCF margin, WACC, or terminal growth,
 then show the DCF valuation, sensitivity table, and scenario comparison chart.
+The solver matches the market enterprise value field. The share price only feeds
+the upside and downside figures, so update both fields together.
 After a company is loaded, the app also shows a compact data quality audit,
 historical comparison when statement history is available, and a markdown report
 download built from the current editable assumptions.
@@ -141,9 +144,10 @@ Generated artifacts are written to `reports/`:
 
 ## Data Inputs
 
-Manual input files live in `data/sample_inputs/`. Monetary values should use a
-consistent unit, such as actual dollars or millions of dollars. The bundled case
-studies use actual dollar values.
+Manual input files live in `data/sample_inputs/`. Enter money in actual dollars
+and shares as an actual count, as the bundled case studies do. The reports add
+the M, B, and T suffixes themselves, so inputs in millions come out wrong.
+Enter margins and rates as decimals, such as `0.27` for 27%.
 
 Required fields:
 
@@ -160,8 +164,9 @@ Required fields:
 ## Limitations
 
 - The output is only as good as the assumptions.
-- WACC and terminal value assumptions often drive a large share of DCF value.
-- Constant growth and constant margin assumptions simplify real company behavior.
+- WACC and terminal value assumptions often drive a large share of DCF value: the terminal value is 79% of enterprise value in the AAPL sample and 80% in the MSFT one.
+- Constant growth and constant margin assumptions simplify real company behavior. There is no separate tax or reinvestment line, so faster growth costs nothing in the model.
+- Loaded free cash flow is operating cash flow minus capital expenditure, which is after interest and before the cost of stock compensation.
 - Live financial data APIs can be incomplete or inconsistent; manual inputs are included for reproducibility.
 - The model estimates assumptions implied by current valuation. It does not prove that a stock is undervalued or overvalued.
 
