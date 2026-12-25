@@ -40,6 +40,8 @@ class DCFInputs:
             raise ValueError("terminal_growth must be greater than -100%.")
         if self.fcf_margin <= -1:
             raise ValueError("fcf_margin must be greater than -100%.")
+        if self.fcf_margin > 1:
+            raise ValueError("fcf_margin is a decimal: use 0.27 for 27%.")
         if self.revenue_cagr <= -1:
             raise ValueError("revenue_cagr must be greater than -100%.")
 

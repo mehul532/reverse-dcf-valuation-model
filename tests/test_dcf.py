@@ -23,3 +23,8 @@ def test_enterprise_value_simple_known_example():
 def test_terminal_value_validation_when_wacc_not_above_terminal_growth():
     with pytest.raises(ValueError, match="WACC must be greater"):
         terminal_value(final_fcf=10.0, wacc=0.03, terminal_growth=0.03)
+
+
+def test_fcf_margin_typed_as_a_percentage_is_rejected():
+    with pytest.raises(ValueError, match="use 0.27 for 27%"):
+        DCFInputs(100.0, 0.05, 27, 5, 0.09, 0.025, 0.0, 10.0)
