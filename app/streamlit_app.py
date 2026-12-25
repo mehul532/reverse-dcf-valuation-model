@@ -239,7 +239,7 @@ def main() -> None:
                 inputs,
                 revenue_cagr=revenue_cagr + 0.04,
                 fcf_margin=fcf_margin + 0.03,
-                wacc=max(wacc - 0.01, terminal_growth + 0.001),
+                wacc=max(wacc - 0.01, terminal_growth + 0.006),
                 terminal_growth=terminal_growth + 0.005,
             ),
         ),

@@ -102,7 +102,7 @@ def default_scenarios(
                 base_inputs,
                 revenue_cagr=base_inputs.revenue_cagr + 0.04,
                 fcf_margin=base_inputs.fcf_margin + 0.03,
-                wacc=max(base_inputs.wacc - 0.01, base_inputs.terminal_growth + 0.001),
+                wacc=max(base_inputs.wacc - 0.01, base_inputs.terminal_growth + 0.006),
                 terminal_growth=base_inputs.terminal_growth + 0.005,
             ),
         ),

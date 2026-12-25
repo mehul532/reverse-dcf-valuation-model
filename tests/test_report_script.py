@@ -33,3 +33,7 @@ def test_report_labels_typed_in_history_as_assumed(build):
 
     assert "| Assumed historical revenue growth | 6.0% |" in report
     assert "| Assumed historical FCF margin | 27.0% |" in report
+
+
+def test_report_allows_a_wacc_close_to_terminal_growth(build):
+    assert "| Bull |" in build(wacc=0.04, terminal_growth=0.025)
