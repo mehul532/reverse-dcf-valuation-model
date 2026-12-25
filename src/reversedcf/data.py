@@ -214,9 +214,9 @@ def load_company_valuation_inputs_from_yfinance(ticker: str) -> CompanyValuation
     cash = _latest_statement_value(
         balance_sheet,
         [
-            "Cash And Cash Equivalents",
             "Cash Cash Equivalents And Short Term Investments",
             "Cash And Short Term Investments",
+            "Cash And Cash Equivalents",
             "Cash",
         ],
     )
