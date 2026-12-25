@@ -64,7 +64,10 @@ def sensitivity_table_required_growth(
 
     for wacc in wacc_values:
         for fcf_margin in fcf_margin_values:
-            inputs = replace(base_inputs, wacc=wacc, fcf_margin=fcf_margin)
+            try:
+                inputs = replace(base_inputs, wacc=wacc, fcf_margin=fcf_margin)
+            except ValueError:
+                continue  # WACC at or below terminal growth: the cell stays empty
             try:
                 value = solve_required_revenue_cagr(target_enterprise_value, inputs)
             except ReverseDCFError:
@@ -91,7 +94,10 @@ def sensitivity_table_required_margin(
 
     for wacc in wacc_values:
         for growth in growth_values:
-            inputs = replace(base_inputs, wacc=wacc, revenue_cagr=growth)
+            try:
+                inputs = replace(base_inputs, wacc=wacc, revenue_cagr=growth)
+            except ValueError:
+                continue  # WACC at or below terminal growth: the cell stays empty
             try:
                 value = solve_required_fcf_margin(target_enterprise_value, inputs)
             except ReverseDCFError:
