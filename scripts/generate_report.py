@@ -13,9 +13,15 @@ SRC = ROOT / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
+import pandas as pd
+
 from reversedcf.data import ManualInputs, load_manual_inputs
 from reversedcf.dcf import DCFInputs, run_dcf
-from reversedcf.financials import compare_implied_to_history
+from reversedcf.financials import (
+    average_margin,
+    compare_implied_to_history,
+    historical_revenue_cagr,
+)
 from reversedcf.plotting import (
     plot_fcf_forecast,
     plot_implied_vs_historical,
@@ -34,6 +40,19 @@ from reversedcf.scenarios import Scenario, market_implied_scenario, run_scenario
 from reversedcf.sensitivity import sensitivity_table_share_price
 
 
+def load_history(path: str | Path) -> dict[str, float | str]:
+    """Return growth, average FCF margin, and period from a CSV of annual statements."""
+
+    statements = pd.read_csv(path)
+    free_cash_flow = statements["operating_cash_flow"] - statements["capital_expenditure"]
+    years = statements["fiscal_year"]
+    return {
+        "historical_growth": historical_revenue_cagr(statements["revenue"]),
+        "historical_margin": average_margin(free_cash_flow / statements["revenue"]),
+        "historical_period": f"fiscal {years.iloc[0]} to {years.iloc[-1]}",
+    }
+
+
 def build_report(
     input_path: str | Path,
     output_path: str | Path,
@@ -43,6 +62,7 @@ def build_report(
     forecast_years: int = 5,
     historical_growth: float | None = None,
     historical_margin: float | None = None,
+    historical_period: str | None = None,
 ) -> Path:
     """Build report, figures, scenarios, and sensitivity outputs."""
 
@@ -104,6 +124,7 @@ def build_report(
                 "FCF Margin": historical_comparison["historical_margin"],
             },
             output_path=figure_dir / f"{prefix}_implied_vs_historical.png",
+            historical_label=(historical_period or "assumed historical").capitalize(),
         )
 
     return generate_markdown_report(
@@ -115,6 +136,7 @@ def build_report(
         output_path=output_path,
         sensitivity_table=sensitivity,
         historical_comparison=historical_comparison,
+        historical_period=historical_period,
         current_share_price=manual.current_share_price,
         target_enterprise_value=manual.enterprise_value,
     )

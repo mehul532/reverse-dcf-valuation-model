@@ -21,8 +21,9 @@ for demonstration and are not current market data.
 With those sample inputs, the base-case DCF gives $166.76 per share against an
 observed $190.00. Holding margin, WACC, and terminal growth at their base
 values, matching the $2.85T market enterprise value requires 11.2% annual
-revenue growth over five years, versus the 6.0% historical growth assumed in
-the case study. The full write-up, including the other solved assumptions and the
+revenue growth over five years. Apple grew 8.5% a year from fiscal 2019 to fiscal
+2024, and the sources are in
+[`aapl_history.csv`](data/sample_inputs/aapl_history.csv). The full write-up, including the other solved assumptions and the
 sensitivity table, is in
 [`reports/aapl_reverse_dcf_report.md`](reports/aapl_reverse_dcf_report.md).
 

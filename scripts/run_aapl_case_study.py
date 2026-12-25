@@ -13,7 +13,7 @@ if str(ROOT) not in sys.path:
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from scripts.generate_report import build_report
+from scripts.generate_report import build_report, load_history
 
 
 def parse_args() -> argparse.Namespace:
@@ -22,6 +22,11 @@ def parse_args() -> argparse.Namespace:
         "--input",
         default="data/sample_inputs/aapl.json",
         help="Manual fallback input path.",
+    )
+    parser.add_argument(
+        "--history",
+        default="data/sample_inputs/aapl_history.csv",
+        help="Annual revenue and cash flow figures, in USD millions.",
     )
     parser.add_argument(
         "--output",
@@ -44,8 +49,7 @@ def main() -> None:
         wacc=args.wacc,
         terminal_growth=args.terminal_growth,
         forecast_years=args.forecast_years,
-        historical_growth=0.06,
-        historical_margin=0.27,
+        **load_history(args.history),
     )
     print(f"Wrote {path}")
 

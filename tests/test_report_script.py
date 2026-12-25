@@ -35,6 +35,16 @@ def test_report_labels_typed_in_history_as_assumed(build):
     assert "| Assumed historical FCF margin | 27.0% |" in report
 
 
+def test_case_study_history_comes_from_the_annual_statements(build):
+    history = generate_report.load_history(SAMPLES / "aapl_history.csv")
+
+    assert history["historical_growth"] == pytest.approx((391_035 / 260_174) ** (1 / 5) - 1)
+    assert history["historical_margin"] == pytest.approx(0.26140, abs=5e-6)  # worked by hand
+    report = build(**history)
+    assert "| Revenue growth, fiscal 2019 to 2024 | 8.5% |" in report
+    assert "| Average FCF margin, fiscal 2019 to 2024 | 26.1% |" in report
+
+
 def test_report_allows_a_wacc_close_to_terminal_growth(build):
     assert "| Bull |" in build(wacc=0.04, terminal_growth=0.025)
 
