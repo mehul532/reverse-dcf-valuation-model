@@ -75,3 +75,10 @@ def test_required_tables_leave_impossible_cells_empty():
     assert pd.isna(growth.iloc[0, 0]) and pd.isna(margin.iloc[0, 0])
     for solved in ({"revenue_cagr": growth.iloc[1, 0]}, {"fcf_margin": margin.iloc[1, 0]}):
         assert enterprise_value(replace(BASE_INPUTS, **solved)) == pytest.approx(400.0)
+
+
+def test_inputs_that_round_to_the_same_label_keep_their_own_values():
+    table = sensitivity_table_share_price(BASE_INPUTS, [0.0900, 0.0904], [0.025])
+
+    expected = [implied_share_price(replace(BASE_INPUTS, wacc=wacc)) for wacc in (0.0900, 0.0904)]
+    assert table.iloc[:, 0].tolist() == pytest.approx(expected)
