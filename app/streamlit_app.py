@@ -311,13 +311,21 @@ def _load_company_into_state(query: str) -> None:
     st.session_state["last_load_success"] = (
         f"Loaded {loaded.company_name} ({loaded.ticker})."
     )
+    notes = []
     missing = _missing_key_fields(loaded)
     if missing:
-        st.session_state["last_load_missing"] = (
+        notes.append(
             "Missing from live data: "
             + ", ".join(missing)
-            + ". Review and fill these assumptions manually."
+            + ". The sidebar still shows the previous value, so fill it in manually."
         )
+    if loaded.fcf_margin is not None and loaded.fcf_margin != _usable_margin(loaded):
+        notes.append(
+            f"The loaded FCF margin of {format_percent(loaded.fcf_margin)} is outside "
+            f"the slider range; the model uses {format_percent(_usable_margin(loaded))}."
+        )
+    if notes:
+        st.session_state["last_load_missing"] = " ".join(notes)
     else:
         st.session_state.pop("last_load_missing", None)
     st.session_state.pop("last_load_error", None)
@@ -344,9 +352,11 @@ def _apply_loaded_values(loaded: CompanyValuationInputs) -> None:
         st.session_state[INPUT_STATE_KEYS[field]] = float(value)
 
     if loaded.fcf_margin is not None:
-        st.session_state[INPUT_STATE_KEYS["fcf_margin"]] = min(
-            max(float(loaded.fcf_margin), 0.01), 0.80
-        )
+        st.session_state[INPUT_STATE_KEYS["fcf_margin"]] = _usable_margin(loaded)
+
+
+def _usable_margin(loaded: CompanyValuationInputs) -> float:
+    return min(max(float(loaded.fcf_margin), 0.01), 0.80)
 
 
 def _reset_to_sample_inputs() -> None:
@@ -534,6 +544,7 @@ def _missing_key_fields(inputs: CompanyValuationInputs) -> list[str]:
         "shares outstanding": inputs.shares_outstanding,
         "net debt": inputs.net_debt,
         "current share price": inputs.current_share_price,
+        "FCF margin": inputs.fcf_margin,
     }
     return [label for label, value in fields.items() if value is None]
 
