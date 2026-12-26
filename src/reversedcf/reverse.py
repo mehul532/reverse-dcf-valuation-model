@@ -9,6 +9,9 @@ from scipy.optimize import brentq
 
 from reversedcf.dcf import DCFInputs, enterprise_value
 
+# The model needs WACC above terminal growth, so the searches stop this far from the limit.
+MIN_SPREAD = 1e-6
+
 
 class ReverseDCFError(ValueError):
     """Raised when a reverse DCF assumption cannot be solved."""
@@ -88,6 +91,7 @@ def solve_required_wacc(
 ) -> float:
     """Solve for the WACC that makes the DCF match target enterprise value."""
 
+    lower = max(lower, base_inputs.terminal_growth + MIN_SPREAD)
     return _solve_assumption(target_enterprise_value, base_inputs, "wacc", lower, upper)
 
 
@@ -99,6 +103,7 @@ def solve_required_terminal_growth(
 ) -> float:
     """Solve for terminal growth required to match target enterprise value."""
 
+    upper = min(upper, base_inputs.wacc - MIN_SPREAD)
     return _solve_assumption(
         target_enterprise_value, base_inputs, "terminal_growth", lower, upper
     )

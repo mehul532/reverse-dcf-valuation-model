@@ -33,8 +33,8 @@ def sensitivity_table_share_price(
     table.index.name = "WACC"
     table.columns.name = "Terminal Growth"
 
-    for wacc in wacc_values:
-        for terminal_growth in terminal_growth_values:
+    for row, wacc in enumerate(wacc_values):
+        for column, terminal_growth in enumerate(terminal_growth_values):
             try:
                 inputs = replace(
                     base_inputs, wacc=wacc, terminal_growth=terminal_growth
@@ -42,7 +42,7 @@ def sensitivity_table_share_price(
                 value = implied_share_price(inputs)
             except ValueError:
                 value = float("nan")
-            table.loc[_percent_label(wacc), _percent_label(terminal_growth)] = value
+            table.iloc[row, column] = value
     return table
 
 
@@ -62,14 +62,17 @@ def sensitivity_table_required_growth(
     table.index.name = "WACC"
     table.columns.name = "FCF Margin"
 
-    for wacc in wacc_values:
-        for fcf_margin in fcf_margin_values:
-            inputs = replace(base_inputs, wacc=wacc, fcf_margin=fcf_margin)
+    for row, wacc in enumerate(wacc_values):
+        for column, fcf_margin in enumerate(fcf_margin_values):
+            try:
+                inputs = replace(base_inputs, wacc=wacc, fcf_margin=fcf_margin)
+            except ValueError:
+                continue  # WACC at or below terminal growth: the cell stays empty
             try:
                 value = solve_required_revenue_cagr(target_enterprise_value, inputs)
             except ReverseDCFError:
                 value = float("nan")
-            table.loc[_percent_label(wacc), _percent_label(fcf_margin)] = value
+            table.iloc[row, column] = value
     return table
 
 
@@ -89,12 +92,15 @@ def sensitivity_table_required_margin(
     table.index.name = "WACC"
     table.columns.name = "Revenue CAGR"
 
-    for wacc in wacc_values:
-        for growth in growth_values:
-            inputs = replace(base_inputs, wacc=wacc, revenue_cagr=growth)
+    for row, wacc in enumerate(wacc_values):
+        for column, growth in enumerate(growth_values):
+            try:
+                inputs = replace(base_inputs, wacc=wacc, revenue_cagr=growth)
+            except ValueError:
+                continue  # WACC at or below terminal growth: the cell stays empty
             try:
                 value = solve_required_fcf_margin(target_enterprise_value, inputs)
             except ReverseDCFError:
                 value = float("nan")
-            table.loc[_percent_label(wacc), _percent_label(growth)] = value
+            table.iloc[row, column] = value
     return table

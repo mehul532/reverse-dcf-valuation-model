@@ -50,12 +50,12 @@ The observed share price used in the analysis is $420.00.
 
 | Metric | Value |
 | --- | ---: |
-| Historical revenue growth | 13.0% |
+| Revenue growth, fiscal 2019 to 2024 | 14.3% |
 | Market-implied revenue growth | 23.1% |
-| Growth spread | 10.1% |
-| Historical FCF margin | 29.0% |
+| Growth spread | 8.8% |
+| Average FCF margin, fiscal 2019 to 2024 | 31.1% |
 | Market-implied FCF margin | 45.0% |
-| Margin spread | 16.0% |
+| Margin spread | 13.9% |
 
 ## Key Limitations
 

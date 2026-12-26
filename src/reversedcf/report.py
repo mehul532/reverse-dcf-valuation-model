@@ -23,6 +23,7 @@ def generate_markdown_report(
     historical_comparison: Mapping[str, float] | None = None,
     current_share_price: float | None = None,
     target_enterprise_value: float | None = None,
+    historical_period: str | None = None,
 ) -> Path:
     """Generate a stock pitch-style markdown report."""
 
@@ -115,14 +116,19 @@ def generate_markdown_report(
 
     lines.extend(["", "## Historical Comparison", ""])
     if historical_comparison:
+        growth_label = "Assumed historical revenue growth"
+        margin_label = "Assumed historical FCF margin"
+        if historical_period:
+            growth_label = f"Revenue growth, {historical_period}"
+            margin_label = f"Average FCF margin, {historical_period}"
         lines.extend(
             [
                 "| Metric | Value |",
                 "| --- | ---: |",
-                f"| Historical revenue growth | {format_percent(historical_comparison.get('historical_growth', 0.0))} |",
+                f"| {growth_label} | {format_percent(historical_comparison.get('historical_growth', 0.0))} |",
                 f"| Market-implied revenue growth | {format_percent(historical_comparison.get('implied_growth', 0.0))} |",
                 f"| Growth spread | {format_percent(historical_comparison.get('growth_spread', 0.0))} |",
-                f"| Historical FCF margin | {format_percent(historical_comparison.get('historical_margin', 0.0))} |",
+                f"| {margin_label} | {format_percent(historical_comparison.get('historical_margin', 0.0))} |",
                 f"| Market-implied FCF margin | {format_percent(historical_comparison.get('implied_margin', 0.0))} |",
                 f"| Margin spread | {format_percent(historical_comparison.get('margin_spread', 0.0))} |",
             ]
